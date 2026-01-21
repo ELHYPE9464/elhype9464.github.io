@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>El Hype</title>
+    <style>
+      :root {
+        --navy: #0b1322;
+        --navy-deep: #070c16;
+        --steel: #1b2b45;
+        --teal: #36e0d2;
+        --ice: #e7f2ff;
+        --glow: #3d6bff;
+        --glow-soft: rgba(61, 107, 255, 0.35);
+        --portal: #8b5cf6;
+        --portal-soft: rgba(139, 92, 246, 0.45);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(1200px 600px at 20% -10%, #1a2a45 0%, transparent 60%),
+          radial-gradient(900px 600px at 90% 0%, #2a1b45 0%, transparent 60%),
+          linear-gradient(180deg, #0a0f1c 0%, #070c16 100%);
+        color: var(--ice);
+        font-family: "Rajdhani", "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
+        min-height: 100vh;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .page {
+        padding: 32px clamp(16px, 4vw, 40px) 100px;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 10px 16px;
+        border-radius: 10px 10px 0 0;
+        background: linear-gradient(180deg, #131c2e 0%, #0b1220 100%);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.4);
+      }
+
+      .brand-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        letter-spacing: 1px;
+        color: #fff;
+        background: linear-gradient(150deg, #1d4ed8, #14b8a6);
+        text-transform: uppercase;
+      }
+
+      .top-menu {
+        display: flex;
+        gap: 16px;
+        font-size: 12px;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        color: #c7d7f5;
+      }
+
+      .top-menu a {
+        padding: 4px 0;
+        position: relative;
+      }
+
+      .top-menu a::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -6px;
+        width: 0;
+        height: 2px;
+        background: var(--teal);
+        transition: width 0.25s ease;
+      }
+
+      .top-menu a:hover::after {
+        width: 100%;
+      }
+
+      .top-actions {
+        margin-left: auto;
+        display: flex;
+        gap: 12px;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1.4px;
+        color: #9fb6d9;
+      }
+
+      .hero-card {
+        position: relative;
+        border-radius: 0 0 16px 16px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-top: none;
+        background: linear-gradient(135deg, #1a2c48 0%, #15253c 50%, #101a2c 100%);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      }
+
+      .hero-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(550px 240px at 30% 40%, rgba(74, 124, 180, 0.65) 0%, transparent 70%),
+          radial-gradient(450px 300px at 75% 45%, rgba(53, 74, 124, 0.6) 0%, transparent 70%),
+          linear-gradient(120deg, rgba(31, 64, 116, 0.35), rgba(12, 20, 34, 0.65));
+        opacity: 0.9;
+      }
+
+      .hero-card::after {
+        content: "";
+        position: absolute;
+        right: -120px;
+        top: 20px;
+        width: 360px;
+        height: 360px;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--portal) 0%, rgba(139, 92, 246, 0.2) 45%, transparent 70%);
+        filter: blur(2px);
+        opacity: 0.8;
+      }
+
+      .hero-inner {
+        position: relative;
+        padding: 56px clamp(20px, 6vw, 80px) 80px;
+        display: grid;
+        justify-items: center;
+        text-align: center;
+        gap: 12px;
+      }
+
+      .logo-lockup {
+        position: relative;
+        display: inline-grid;
+        place-items: center;
+        padding: 10px 30px 20px;
+      }
+
+      .logo-lockup svg {
+        position: absolute;
+        width: 240px;
+        height: 180px;
+        top: -30px;
+        right: -70px;
+        opacity: 0.85;
+        filter: drop-shadow(0 12px 12px rgba(0, 0, 0, 0.5));
+      }
+
+      .logo-el {
+        font-size: clamp(42px, 6vw, 60px);
+        font-weight: 800;
+        letter-spacing: 2px;
+        color: #31f0c9;
+        text-shadow: 0 0 18px rgba(49, 240, 201, 0.7), 0 4px 0 rgba(0, 0, 0, 0.6);
+        transform: translateX(-70px) rotate(-6deg);
+      }
+
+      .logo-hype {
+        font-size: clamp(80px, 10vw, 132px);
+        font-weight: 900;
+        letter-spacing: 4px;
+        color: #fff;
+        text-transform: uppercase;
+        text-shadow: 0 0 28px var(--glow-soft), 0 10px 0 #1f3b82, 0 20px 35px rgba(0, 0, 0, 0.6);
+        font-family: "Bungee", "Impact", "Franklin Gothic Heavy", sans-serif;
+      }
+
+      .hero-subtitle {
+        margin-top: 18px;
+        text-transform: uppercase;
+        letter-spacing: 2.2px;
+        font-size: 12px;
+        color: #e8efff;
+      }
+
+      .hero-link {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 6px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: #dbeafe;
+        background: rgba(9, 16, 30, 0.6);
+      }
+
+      main {
+        max-width: 1100px;
+        margin: 60px auto 0;
+        display: grid;
+        gap: 28px;
+      }
+
+      section {
+        padding: 26px 28px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(13, 20, 33, 0.65);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      section h2 {
+        margin-top: 0;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .section-text {
+        font-family: "Source Sans Pro", "Trebuchet MS", sans-serif;
+        color: #c9d7f5;
+      }
+
+      .news-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .news-card {
+        padding: 18px;
+        border-radius: 14px;
+        background: linear-gradient(140deg, rgba(45, 212, 191, 0.18), rgba(61, 107, 255, 0.15));
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        min-height: 150px;
+        display: grid;
+        gap: 10px;
+        font-family: "Source Sans Pro", "Trebuchet MS", sans-serif;
+      }
+
+      .news-card strong {
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 12px;
+        color: #eff6ff;
+      }
+
+      .community {
+        display: grid;
+        gap: 12px;
+        font-family: "Source Sans Pro", "Trebuchet MS", sans-serif;
+        color: #c9d7f5;
+      }
+
+      @media (max-width: 900px) {
+        .top-menu {
+          flex-wrap: wrap;
+        }
+
+        .top-actions {
+          display: none;
+        }
+
+        .logo-el {
+          transform: translateX(-30px) rotate(-6deg);
+        }
+      }
+
+      @media (max-width: 620px) {
+        .top-bar {
+          flex-wrap: wrap;
+          gap: 10px;
+        }
+
+        .hero-inner {
+          padding: 40px 20px 60px;
+        }
+
+        .logo-hype {
+          text-shadow: 0 0 20px var(--glow-soft), 0 6px 0 #1f3b82;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="top-bar">
+        <div class="brand-icon">E</div>
+        <nav class="top-menu">
+          <a href="#jogo">Jogo</a>
+          <a href="#noticias">Noticias</a>
+          <a href="#comunidade">Comunidade</a>
+        </nav>
+        <div class="top-actions">
+          <a href="#">Login</a>
+          <a href="#">Register</a>
+        </div>
+      </div>
+
+      <section class="hero-card" aria-label="Hero">
+        <div class="hero-inner">
+          <div class="logo-lockup" aria-hidden="true">
+            <svg viewBox="0 0 200 140" fill="none">
+              <path
+                d="M30 30L140 20C150 19 160 26 165 35L175 55L145 60L120 40L40 50L30 30Z"
+                fill="url(#metal)"
+              />
+              <path d="M115 38L130 120" stroke="#1f2937" stroke-width="16" stroke-linecap="round" />
+              <path d="M110 45L125 120" stroke="#0b1322" stroke-width="8" stroke-linecap="round" />
+              <defs>
+                <linearGradient id="metal" x1="30" y1="20" x2="175" y2="60" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f3f4f6" />
+                  <stop offset="1" stop-color="#9ca3af" />
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="logo-el">EL</div>
+            <div class="logo-hype">HYPE</div>
+          </div>
+          <div class="hero-subtitle">Em breve: El Hype - fevereiro 2026</div>
+          <a class="hero-link" href="#noticias">Saiba mais</a>
+        </div>
+      </section>
+
+      <main>
+        <section id="jogo">
+          <h2>Jogo</h2>
+          <p class="section-text">
+            El Hype é um jogo de sobrevivência e exploração em um mundo aberto totalmente moldável, onde cada decisão do jogador altera o
+            ambiente ao seu redor. Em um universo gerado de forma dinâmica, você coleta recursos, constrói estruturas, enfrenta criaturas e
+            cria seu próprio caminho rumo à evolução.
+          </p>
+          <p class="section-text">
+            O jogo incentiva a criatividade e a estratégia: desde pequenas construções improvisadas até grandes obras planejadas, tudo depende
+            da sua visão. Durante o dia, o mundo oferece oportunidades de exploração e desenvolvimento; à noite, surgem desafios que colocam sua
+            sobrevivência à prova.
+          </p>
+          <p class="section-text">
+            Com um sistema simples de aprendizado, mas profundo em possibilidades, El Hype permite jogar sozinho ou compartilhar experiências
+            com outros jogadores, criando histórias únicas em um ambiente que nunca é igual duas vezes.
+          </p>
+          <p class="section-text">Aqui, não existe um único objetivo — o limite é apenas a sua imaginação.</p>
+        </section>
+
+        <section id="noticias">
+          <h2>Noticias</h2>
+          <div class="news-grid">
+            <article class="news-card">
+              <strong>Cubo 1</strong>
+              <div>Previsao de disponibilidade do jogo em fevereiro de 2026.</div>
+            </article>
+            <article class="news-card">
+              <strong>Cubo 2</strong>
+              <div>Diario de desenvolvimento: biomas dinamicos, clima e eventos noturnos.</div>
+            </article>
+            <article class="news-card">
+              <strong>Cubo 3</strong>
+              <div>Primeiras experiencias cooperativas em testes fechados com a comunidade.</div>
+            </article>
+          </div>
+        </section>
+
+        <section id="comunidade">
+          <h2>Comunidade</h2>
+          <div class="community">
+            <div>Eventos semanais para compartilhar mundos, dicas e construcoes.</div>
+            <div>Jogue solo ou em grupo, crie clans e registre suas historias em um universo que nunca se repete.</div>
+            <div>Participe dos testes e ajude a moldar o futuro de El Hype com feedback direto.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
